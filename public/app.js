@@ -18,6 +18,13 @@ const agents=[
   {name:"Analitik",role:"Nəticələri ölçür və gündəlik report hazırlayır",project:"all",icon:"▥",status:"off",work:"18:00-da başlayır"}
 ];
 
+const officePositions={
+  "Elan toplayıcı":{x:10,y:29,move:true},"Yoxlama agenti":{x:25,y:30},
+  "Baş koordinator":{x:58,y:29},"Video prodüser":{x:76,y:30,move:true},
+  "Dərc agenti":{x:16,y:76,move:true},"Kod agenti":{x:31,y:77},
+  "Vakansiya moderatoru":{x:63,y:76},"Analitik":{x:80,y:77}
+};
+
 let tasks=[
   {title:"Yeni elanları mülkiyyətçi ehtimalına görə sırala",project:"Açar",status:"running",label:"İşləyir",progress:68,agent:"Elan toplayıcı"},
   {title:"5 elanın media və məlumat yoxlaması",project:"Açar",status:"approval",label:"Təsdiq lazımdır",progress:100,agent:"Yoxlama agenti"},
@@ -50,6 +57,14 @@ function renderAgents(){
   $("#activeAgents").textContent=visible.filter(a=>a.status==="active").length;
 }
 
+function renderOffice(){
+  const visible=agents.filter(a=>a.name!=="Baş koordinator"&&(selected==="all"||a.project===selected||a.project==="all"));
+  $("#officePeople").innerHTML=visible.map((a,i)=>{const p=officePositions[a.name]||{x:12+i*9,y:48};return `<button class="office-person ${p.move?"walking":""} ${a.status}" style="--x:${p.x}%;--y:${p.y}%;--delay:${i*.55}s" data-agent-name="${a.name}"><span class="work-bubble">${a.status==="active"?"işləyir":a.status==="waiting"?"gözləyir":"fasilə"}</span><span class="mini-head">${["👩🏻‍💻","👨🏻‍💻","🧑🏻‍💼","👩🏻‍🎨","👨🏻‍🔧"][i%5]}</span><span class="mini-body"></span><b>${a.name}</b><i class="mini-status"></i></button>`}).join("");
+  document.querySelectorAll("[data-agent-name]").forEach(el=>el.onclick=()=>showAgent(el.dataset.agentName));
+}
+
+function showAgent(name){const a=agents.find(x=>x.name===name);if(!a)return;$("#agentDetail").innerHTML=`<div><span class="detail-avatar">${a.icon}</span><div><small>${projectName(a.project).toUpperCase()}</small><b>${a.name}</b><p>${a.role} · ${a.work}</p></div></div><button class="text-button">Tapşırıq ver</button>`;}
+
 function renderTasks(){
   const visible=tasks.filter(t=>selected==="all"||t.project===projectName(selected)||t.project==="Bütün layihələr");
   $("#taskList").innerHTML=visible.map(t=>`<article class="task"><div><b>${t.title}</b><p>${t.agent}</p></div><span class="tag">${t.project}</span><span class="task-status ${t.status}">${t.label}</span><div class="progress"><span style="width:${t.progress}%"></span></div></article>`).join("")||`<p style="color:var(--muted)">Bu layihədə tapşırıq yoxdur.</p>`;
@@ -58,7 +73,7 @@ function renderTasks(){
 }
 
 function render(){
-  renderNav();renderAgents();renderTasks();
+  renderNav();renderAgents();renderOffice();renderTasks();
   const name=projectName(selected);
   $("#pageTitle").textContent=selected==="all"?"Ofis":name;
   $("#selectedProjectBadge").textContent=name;

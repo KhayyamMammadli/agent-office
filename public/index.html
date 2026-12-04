@@ -7,6 +7,7 @@
   <title>Agent Office</title>
   <meta name="description" content="Layihələr və AI agentlər üçün vahid idarəetmə mərkəzi" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/office.css" />
 </head>
 <body>
   <div class="shell">
@@ -56,8 +57,20 @@
 
       <div class="content-grid">
         <section class="panel office-panel">
-          <div class="panel-head"><div><p class="eyebrow">CANLI OFİS</p><h2>Agent komandası</h2></div><span id="officeProject">Bütün layihələr</span></div>
-          <div class="office" id="agentGrid"></div>
+          <div class="panel-head"><div><p class="eyebrow">CANLI VİRTUAL OFİS</p><h2>Agent komandası</h2></div><span id="officeProject">Bütün layihələr</span></div>
+          <div class="virtual-office">
+            <div class="office-toolbar"><span><i></i> İş gedir · agentlər canlıdır</span><div><button class="floor-button active">Ofis</button><button class="floor-button">Komandalar</button></div></div>
+            <div class="office-world">
+              <div class="room research-room"><div class="room-sign"><span></span> ARAŞDIRMA VƏ ELAN</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
+              <div class="room content-room"><div class="room-sign"><span></span> SSENARİ VƏ KONTENT</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
+              <div class="corridor"><span>AGENT OFFICE · MƏRKƏZİ DƏHLİZ</span><i></i><i></i><i></i></div>
+              <div class="room publish-room"><div class="room-sign"><span></span> YAYIM VƏ DƏRC</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
+              <div class="room analytics-room"><div class="room-sign"><span></span> ANALİTİKA VƏ NƏZARƏT</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
+              <div class="director-room"><div class="room-sign">DİREKTOR</div><div class="director-desk"><span class="monitor"></span><span class="keyboard"></span></div><button class="person manager"><span class="head">👨🏻‍💼</span><span class="body"></span><b>Siz</b></button><button class="person assistant"><span class="head">👩🏻‍💻</span><span class="body"></span><b>Aylin · Köməkçi</b></button></div>
+              <div class="plant p1">♣</div><div class="plant p2">♣</div><div class="plant p3">♣</div><div id="officePeople"></div>
+            </div>
+          </div>
+          <div class="agent-detail" id="agentDetail"><div><span class="detail-avatar">◈</span><div><small>AGENT SEÇİN</small><b>İşçinin üzərinə toxunun</b></div></div><button class="text-button">Detallar</button></div>
         </section>
 
         <aside class="panel activity-panel">
@@ -65,6 +78,8 @@
           <div id="activityFeed" class="activity-feed"></div>
         </aside>
       </div>
+
+      <section class="panel compact-team"><div class="panel-head"><div><p class="eyebrow">KOMANDA SİYAHISI</p><h2>Agentlər və statuslar</h2></div></div><div class="office" id="agentGrid"></div></section>
 
       <section class="panel queue-panel">
         <div class="panel-head"><div><p class="eyebrow">İŞ AXINI</p><h2>Tapşırıq növbəsi</h2></div><button class="text-button" id="clearCompleted">Tamamlananları gizlət</button></div>
