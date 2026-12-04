@@ -51,7 +51,7 @@
         <div class="command-foot">
           <div class="provider-choice">
             <button class="chip active" data-provider="auto">Avtomatik</button>
-            <button class="chip" data-provider="openai">OpenAI</button>
+            <button class="chip" data-provider="openai">Codex</button>
             <button class="chip" data-provider="claude">Claude</button>
           </div>
           <button class="send" id="sendCommand">Tapşırığı göndər</button>
@@ -69,7 +69,8 @@
               <div class="corridor"><span>AGENT OFFICE · MƏRKƏZİ DƏHLİZ</span><i></i><i></i><i></i></div>
               <div class="room publish-room"><div class="room-sign"><span></span> YAYIM VƏ DƏRC</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
               <div class="room analytics-room"><div class="room-sign"><span></span> ANALİTİKA VƏ NƏZARƏT</div><div class="desk-row"><div class="desk"><i></i><span></span></div><div class="desk"><i></i><span></span></div></div></div>
-              <div class="director-room"><div class="room-sign">DİREKTOR</div><div class="director-desk"><span class="monitor"></span><span class="keyboard"></span></div><button class="person manager"><span class="head">👨🏻‍💼</span><span class="body"></span><b>Siz</b></button><button class="person assistant"><span class="head">👩🏻‍💻</span><span class="body"></span><b>Aylin · Köməkçi</b></button></div>
+              <div class="director-room"><div class="room-sign">DİREKTOR</div><div class="director-desk"><span class="monitor"></span><span class="keyboard"></span></div><button class="person manager" aria-label="Direktor Xəyyam"><span class="head">👨🏻‍💼</span><span class="body"></span><b>Xəyyam</b></button></div>
+              <div class="assistant-room"><div class="room-sign">KÖMƏKÇİ</div><button class="person assistant" id="assistantPerson" aria-label="Köməkçi İnci xanım"><span class="head">👩🏻‍💻</span><span class="body"></span><b>İnci xanım</b></button></div>
               <div class="plant p1">♣</div><div class="plant p2">♣</div><div class="plant p3">♣</div><div id="officePeople"></div>
             </div>
           </div>
@@ -77,7 +78,7 @@
           <div class="agent-detail" id="agentDetail"><div><span class="detail-avatar">◈</span><div><small>AGENT SEÇİN</small><b>İşçinin üzərinə toxunun</b></div></div><button class="text-button">Detallar</button></div>
           <div class="director-controls">
             <button class="control-card" id="addAgentButton"><span>＋</span><b>Agent əlavə et</b><small>Yeni işçi yarat</small></button>
-            <button class="control-card" id="assistantCommandButton"><span>✦</span><b>Köməkçiyə komanda</b><small>Agenti kabinetə çağır</small></button>
+            <button class="control-card" id="assistantCommandButton"><span>✦</span><b>İnci xanıma komanda</b><small>Agentləri idarə et</small></button>
             <button class="control-card warning" id="errorReportsButton"><span>!</span><b>Səhv reportları</b><small id="errorCount">2 açıq xəta</small></button>
           </div>
         </section>
@@ -111,16 +112,17 @@
       <label>Agentin adı<input id="agentName" required placeholder="Məsələn: Nigar" /></label>
       <label>Vəzifəsi<input id="agentRole" required placeholder="Məsələn: Elan yoxlama mütəxəssisi" /></label>
       <label>Layihə<select id="agentProject"></select></label>
-      <label>AI provayderi<select id="agentProvider"><option value="auto">Avtomatik</option><option value="openai">OpenAI</option><option value="anthropic">Claude</option></select></label>
+      <label>AI provayderi<select id="agentProvider"><option value="openai">Codex</option><option value="claude">Claude</option></select></label>
       <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="saveAgent">Agent yarat</button></div>
     </form>
   </dialog>
   <dialog id="assistantDialog">
-    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">AYLİN · KÖMƏKÇİ</p><h2>Agentə komanda göndər</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">İNCİ XANIM · KÖMƏKÇİ</p><h2>Agentləri idarə et</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <label>Agent<select id="callAgent"></select></label>
-      <label>Komanda<select id="assistantAction"><option value="call">Direktorun yanına çağır</option><option value="pause">İşini dayandır</option><option value="resume">İşə qaytar</option><option value="report">Report istə</option></select></label>
-      <label>Qeyd<textarea id="assistantNote" placeholder="Əlavə tapşırıq və ya səbəb..."></textarea></label>
-      <div class="assistant-reply" id="assistantReply" aria-live="polite"><span>✦</span><div><b>Aylin hazırdır</b><p>Agent və komandanı seçin. Nəticəni burada görəcəksiniz.</p></div></div>
+      <label>Komanda<select id="assistantAction"><option value="call">Xəyyamın yanına çağır</option><option value="task">Tapşırıq ver</option><option value="pause">İşini dayandır</option><option value="resume">İşə qaytar</option><option value="report">Report istə</option></select></label>
+      <label>AI provayderi<select id="assistantProvider"><option value="openai">Codex</option><option value="claude">Claude</option></select></label>
+      <label>Komanda mətni<textarea id="assistantNote" placeholder="Məsələn: bu agenti yanıma çağır və ya görəcəyi işi yaz..."></textarea></label>
+      <div class="assistant-reply" id="assistantReply" aria-live="polite"><span>✦</span><div><b>İnci xanım hazırdır</b><p>Agent və komandanı seçin. Nəticəni burada görəcəksiniz.</p></div></div>
       <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Bağla</button><button type="button" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
     </form>
   </dialog>
@@ -128,9 +130,10 @@
     <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">BİRBAŞA KOMANDA</p><h2 id="agentTaskTitle">Agentə tapşırıq ver</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <input type="hidden" id="directAgentName" />
       <label>Tapşırıq<textarea id="directAgentTask" required placeholder="Agentin görəcəyi işi yazın..."></textarea></label>
-      <label>AI provayderi<select id="directProvider"><option value="auto">Avtomatik</option><option value="openai">OpenAI</option><option value="claude">Claude</option></select></label>
+      <label>AI provayderi<select id="directProvider"><option value="openai">Codex</option><option value="claude">Claude</option></select></label>
       <label>Nəticə rejimi<select id="directTaskMode"><option value="approval">Bitirəndə mənə təsdiqə göndər</option><option value="automatic">Avtomatik tamamla</option><option value="report">Yalnız report hazırla</option></select></label>
       <div class="assistant-reply"><span>→</span><div><b>Hərəkət başlayacaq</b><p>Komanda veriləndə agent dəhlizdən qapıya, oradan boş masaya keçəcək.</p></div></div>
+      <div class="agent-modal-tools"><button type="button" class="ghost" id="renameDirectAgent">Adını dəyiş</button><button type="button" class="ghost danger-text" id="removeDirectAgent">İşdən çıxar</button></div>
       <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="assignDirectTask">Tapşırığı başlat</button></div>
     </form>
   </dialog>
@@ -146,6 +149,6 @@
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </body>
 </html>
