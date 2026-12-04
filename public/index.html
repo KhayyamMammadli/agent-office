@@ -73,6 +73,7 @@
               <div class="plant p1">♣</div><div class="plant p2">♣</div><div class="plant p3">♣</div><div id="officePeople"></div>
             </div>
           </div>
+          <div class="project-ops" id="projectOps"></div>
           <div class="agent-detail" id="agentDetail"><div><span class="detail-avatar">◈</span><div><small>AGENT SEÇİN</small><b>İşçinin üzərinə toxunun</b></div></div><button class="text-button">Detallar</button></div>
           <div class="director-controls">
             <button class="control-card" id="addAgentButton"><span>＋</span><b>Agent əlavə et</b><small>Yeni işçi yarat</small></button>
@@ -123,12 +124,21 @@
       <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Bağla</button><button type="button" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
     </form>
   </dialog>
+  <dialog id="agentTaskDialog">
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">BİRBAŞA KOMANDA</p><h2 id="agentTaskTitle">Agentə tapşırıq ver</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
+      <input type="hidden" id="directAgentName" />
+      <label>Tapşırıq<textarea id="directAgentTask" required placeholder="Agentin görəcəyi işi yazın..."></textarea></label>
+      <label>Nəticə rejimi<select id="directTaskMode"><option value="approval">Bitirəndə mənə təsdiqə göndər</option><option value="automatic">Avtomatik tamamla</option><option value="report">Yalnız report hazırla</option></select></label>
+      <div class="assistant-reply"><span>→</span><div><b>Hərəkət başlayacaq</b><p>Komanda veriləndə agent dəhlizdən qapıya, oradan boş masaya keçəcək.</p></div></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="assignDirectTask">Tapşırığı başlat</button></div>
+    </form>
+  </dialog>
   <dialog id="reportsDialog">
     <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">DİREKTOR REPORTU</p><h2>Agent səhvləri</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <div class="error-report-list" id="errorReportList"></div><div class="dialog-actions"><button value="cancel" class="primary">Bağla</button></div>
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js?v=5"></script>
+  <script type="module" src="/app.js?v=6"></script>
 </body>
 </html>
