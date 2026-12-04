@@ -95,32 +95,32 @@
 
   <dialog id="taskDialog">
     <form method="dialog" id="taskForm">
-      <div class="dialog-head"><div><p class="eyebrow">YENİ TAPŞIRIQ</p><h2>Agentə iş ver</h2></div><button value="cancel" class="icon-button" aria-label="Bağla">×</button></div>
+      <div class="dialog-head"><div><p class="eyebrow">YENİ TAPŞIRIQ</p><h2>Agentə iş ver</h2></div><button value="cancel" formnovalidate class="icon-button" aria-label="Bağla">×</button></div>
       <label>Layihə<select id="taskProject"></select></label>
       <label>Tapşırıq<textarea id="taskText" required placeholder="Görüləcək işi dəqiq yaz..."></textarea></label>
       <label>İcra rejimi<select id="approvalMode"><option value="approval">Dərcdən əvvəl təsdiq</option><option value="automatic">Tam avtomatik</option><option value="draft">Yalnız qaralama</option></select></label>
-      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="createTask">Növbəyə əlavə et</button></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="createTask">Növbəyə əlavə et</button></div>
     </form>
   </dialog>
   <dialog id="agentDialog">
-    <form method="dialog" id="agentForm"><div class="dialog-head"><div><p class="eyebrow">İŞƏ QƏBUL</p><h2>Yeni agent əlavə et</h2></div><button value="cancel" class="icon-button">×</button></div>
+    <form method="dialog" id="agentForm"><div class="dialog-head"><div><p class="eyebrow">İŞƏ QƏBUL</p><h2>Yeni agent əlavə et</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <label>Agentin adı<input id="agentName" required placeholder="Məsələn: Nigar" /></label>
       <label>Vəzifəsi<input id="agentRole" required placeholder="Məsələn: Elan yoxlama mütəxəssisi" /></label>
       <label>Layihə<select id="agentProject"></select></label>
       <label>AI provayderi<select id="agentProvider"><option value="auto">Avtomatik</option><option value="openai">OpenAI</option><option value="anthropic">Claude</option></select></label>
-      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="saveAgent">Agent yarat</button></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="saveAgent">Agent yarat</button></div>
     </form>
   </dialog>
   <dialog id="assistantDialog">
-    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">AYLİN · KÖMƏKÇİ</p><h2>Agentə komanda göndər</h2></div><button value="cancel" class="icon-button">×</button></div>
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">AYLİN · KÖMƏKÇİ</p><h2>Agentə komanda göndər</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <label>Agent<select id="callAgent"></select></label>
       <label>Komanda<select id="assistantAction"><option value="call">Direktorun yanına çağır</option><option value="pause">İşini dayandır</option><option value="resume">İşə qaytar</option><option value="report">Report istə</option></select></label>
       <label>Qeyd<textarea id="assistantNote" placeholder="Əlavə tapşırıq və ya səbəb..."></textarea></label>
-      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
     </form>
   </dialog>
   <dialog id="reportsDialog">
-    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">DİREKTOR REPORTU</p><h2>Agent səhvləri</h2></div><button value="cancel" class="icon-button">×</button></div>
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">DİREKTOR REPORTU</p><h2>Agent səhvləri</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <div class="error-report-list" id="errorReportList"></div><div class="dialog-actions"><button value="cancel" class="primary">Bağla</button></div>
     </form>
   </dialog>
