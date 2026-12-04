@@ -31,7 +31,7 @@ async function readJson(req, limit = 20_000) {
 async function runClaude({ task, agentName, role, project }) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw Object.assign(new Error("Claude API açarı serverdə yoxdur"), { status: 503, code: "NOT_CONFIGURED" });
-  const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-5";
+  const model = process.env.ANTHROPIC_MODEL || "claude-haiku-4-5";
   const response = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: {
@@ -51,7 +51,9 @@ async function runClaude({ task, agentName, role, project }) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const apiType = data?.error?.type || "anthropic_error";
-    const friendly = response.status === 401 ? "Claude API açarı etibarsızdır" : response.status === 429 ? "Claude limiti və ya balansı kifayət etmir" : "Claude tapşırığı icra edə bilmədi";
+    const apiMessage = String(data?.error?.message || "");
+    console.error("anthropic-api", response.status, apiType, apiMessage.slice(0, 300));
+    const friendly = response.status === 401 ? "Claude API açarı etibarsızdır" : /credit|balance|billing/i.test(apiMessage) ? "Claude hesabında pulsuz kredit və ya balans yoxdur" : /model/i.test(apiMessage) ? "Claude modeli bu hesab üçün əlçatan deyil" : response.status === 429 ? "Claude limiti və ya balansı kifayət etmir" : "Claude tapşırığı icra edə bilmədi";
     throw Object.assign(new Error(friendly), { status: response.status, code: apiType });
   }
   return {
