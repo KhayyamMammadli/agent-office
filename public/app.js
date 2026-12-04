@@ -52,6 +52,8 @@ let selected="all";
 let provider="auto";
 const $=s=>document.querySelector(s);
 
+function setSidebar(open){document.body.classList.toggle("sidebar-open",open);localStorage.setItem("agent-office-sidebar",open?"open":"closed")}
+
 function projectName(id){return projects.find(p=>p.id===id)?.name||id}
 
 function renderNav(){
@@ -109,7 +111,10 @@ $("#createTask").onclick=e=>{const text=$("#taskText").value.trim();if(!text){e.
 $("#sendCommand").onclick=()=>{const text=$("#commandInput").value.trim();if(!text)return toast("Tapşırığı yazın");tasks.unshift({title:text,project:projectName(selected),status:"running",label:"Növbədə",progress:5,agent:`Koordinator · ${provider}`});$("#commandInput").value="";renderTasks();toast("Koordinator tapşırığı qəbul etdi")};
 $("#pauseAll").onclick=()=>toast("Agentləri dayandırmaq üçün server bağlantısı gözlənilir");
 $("#settingsButton").onclick=()=>toast("Ayarlar modulu növbəti mərhələdə qoşulacaq");
+$("#sidebarToggle").onclick=()=>setSidebar(true);
+$("#sidebarClose").onclick=()=>setSidebar(false);
 $("#clearCompleted").onclick=()=>{tasks=tasks.filter(t=>t.status!=="done");renderTasks();toast("Tamamlanan tapşırıqlar gizlədildi")};
 
 fetch("/api/health").then(r=>r.json()).then(data=>{if(!data.ok)throw new Error();}).catch(()=>toast("Server bağlantısı yoxlanılır"));
+setSidebar(localStorage.getItem("agent-office-sidebar")==="open");
 render();
