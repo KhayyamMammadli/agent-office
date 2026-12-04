@@ -107,6 +107,21 @@ function render(){
 
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
 
+async function openIntegrations(){
+  if(selected==="all")return toast("Əvvəlcə soldan bir layihə seçin");
+  const list=$("#integrationList");
+  $("#integrationsTitle").textContent=`${projectName(selected)} · bağlantılar`;
+  list.innerHTML='<p class="integration-loading">Bağlantılar yoxlanılır...</p>';
+  $("#integrationsDialog").showModal();
+  try{
+    const response=await fetch(`/api/integrations/status?project=${encodeURIComponent(selected)}`),data=await response.json();
+    if(!response.ok||!data.ok)throw new Error(data.error||"Bağlantılar oxunmadı");
+    const items=[{id:"github",name:"GitHub",detail:"Repo, kod və pull request tapşırıqları",icon:"GH"},{id:"youtube",name:"YouTube",detail:"Kanal məlumatı və video yükləmə",icon:"YT"}];
+    list.innerHTML=items.map(item=>{const p=data.providers[item.id],c=p?.connection;let state="Qurulum tələb olunur";if(p?.configured)state="Qoşulmağa hazırdır";if(c)state=`Qoşulub · ${c.external_account_name}`;return `<article class="integration-card"><span class="integration-icon ${item.id}">${item.icon}</span><div><b>${item.name}</b><p>${item.detail}</p><small class="${c?"connected":""}">${state}</small></div>${c?'<span class="connected-mark">✓</span>':p?.configured?`<a class="primary integration-connect" href="/api/integrations/${item.id}/connect?project=${encodeURIComponent(selected)}">Qoşul</a>`:'<span class="setup-badge">Açar lazımdır</span>'}</article>`}).join("");
+    if(!data.storageConfigured)list.insertAdjacentHTML("beforeend",'<p class="integration-warning">Məlumat bazası bağlantısı tamamlanandan sonra hesab qoşmaq aktiv olacaq.</p>');
+  }catch(error){list.innerHTML=`<p class="integration-warning">${error.message}</p>`}
+}
+
 $("#activityFeed").innerHTML=activities.map((a,i)=>`<article class="activity"><i style="background:${i===0?"var(--green)":i===4?"var(--amber)":"var(--blue)"}"></i><div><b>${a[0]}</b><p>${a[1]}</p></div><time>${a[2]}</time></article>`).join("");
 $("#taskProject").innerHTML=projects.filter(p=>p.id!=="all").map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
 
@@ -126,11 +141,12 @@ $("#assignDirectTask").onclick=async e=>{e.preventDefault();const name=$("#direc
 $("#createTask").onclick=e=>{const text=$("#taskText").value.trim();if(!text){e.preventDefault();return}const p=$("#taskProject").value;tasks.unshift({title:text,project:projectName(p),status:"running",label:"Növbədə",progress:5,agent:"Baş koordinator"});renderTasks();$("#taskText").value="";toast("Tapşırıq növbəyə əlavə edildi")};
 $("#sendCommand").onclick=async()=>{const text=$("#commandInput").value.trim();if(!text)return toast("Tapşırığı yazın");const coordinator={name:"Baş koordinator",role:"Tapşırıqları bölür və nəticələri birləşdirir",project:selected},providerLabel=provider==="openai"?"OpenAI":provider==="claude"?"Claude":"Avtomatik AI",taskRecord={title:text,project:projectName(selected),status:"running",label:`${providerLabel} işləyir`,progress:18,agent:"Baş koordinator"};tasks.unshift(taskRecord);$("#commandInput").value="";renderTasks();toast("Koordinator real AI tapşırığına başladı");try{const data=await runRealAgent(coordinator,text,provider);taskRecord.status="done";taskRecord.label="Tamamlandı";taskRecord.progress=100;coordinator.result=data.output;coordinator.resultProvider=data.provider;coordinator.resultModel=data.model;renderTasks();showResult(coordinator)}catch(error){taskRecord.status="approval";taskRecord.label="API xətası";renderTasks();toast(error.message)}};
 $("#pauseAll").onclick=()=>toast("Agentləri dayandırmaq üçün server bağlantısı gözlənilir");
-$("#settingsButton").onclick=()=>toast("Ayarlar modulu növbəti mərhələdə qoşulacaq");
+$("#settingsButton").onclick=openIntegrations;
 $("#sidebarToggle").onclick=()=>setSidebar(true);
 $("#sidebarClose").onclick=()=>setSidebar(false);
 $("#clearCompleted").onclick=()=>{tasks=tasks.filter(t=>t.status!=="done");renderTasks();toast("Tamamlanan tapşırıqlar gizlədildi")};
 
 fetch("/api/health").then(r=>r.json()).then(data=>{if(!data.ok)throw new Error();}).catch(()=>toast("Server bağlantısı yoxlanılır"));
+const callback=new URLSearchParams(location.search);if(callback.get("integration")){const ok=callback.get("status")==="connected";toast(ok?`${callback.get("integration")} hesabı layihəyə qoşuldu`:"Hesab qoşularkən xəta baş verdi");history.replaceState({},"",location.pathname)}
 setSidebar(localStorage.getItem("agent-office-sidebar")==="open");
 render();
