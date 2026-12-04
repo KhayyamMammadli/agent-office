@@ -19,3 +19,16 @@
 @media(max-width:1050px){.office-world{height:460px}.office{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.virtual-office{overflow:auto}.office-world{height:440px;min-width:690px}.office-toolbar{position:sticky;left:0;z-index:8}.office{grid-template-columns:1fr}}
 
+/* Director management */
+.director-room{left:13%;top:50%;width:180px;height:118px}
+.director-room:after{content:"DİREKTOR KABİNETİ";position:absolute;left:0;right:0;bottom:-20px;text-align:center;font-size:.52rem;font-weight:900;color:#5a6f67;letter-spacing:.08em}
+.office-person.called{animation:calledToDirector 1.8s ease-in-out forwards!important;z-index:12}
+.director-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.control-card{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;text-align:left;column-gap:10px;border:1px solid var(--line);background:#0c1714;color:var(--text);border-radius:12px;padding:11px;cursor:pointer}
+.control-card:hover{border-color:#3d6b5d;background:#12231e}.control-card>span{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#1d3b32;color:var(--green);font-size:1.2rem}.control-card b{font-size:.8rem}.control-card small{color:var(--muted);font-size:.68rem;margin-top:2px}.control-card.warning>span{background:#412d1d;color:var(--amber)}
+dialog input{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b1613;color:var(--text);padding:11px;font:inherit}.error-report-list{display:grid;gap:9px;margin-top:18px;max-height:420px;overflow:auto}.error-report{border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:12px;background:#0b1613}.error-report header{display:flex;justify-content:space-between;gap:12px}.error-report b{font-size:.82rem}.error-report time{font-size:.68rem;color:var(--muted)}.error-report p{font-size:.76rem;color:#b6c8c1;line-height:1.5;margin:7px 0}.error-report footer{font-size:.68rem;color:var(--amber)}
+.agent-actions{display:flex;gap:6px}.agent-actions button{border:1px solid var(--line);background:#14241f;color:#b9ccc5;border-radius:7px;padding:5px 8px;font-size:.68rem;cursor:pointer}.agent-actions .danger{color:#ff8c91;border-color:#5a3134}
+@keyframes calledToDirector{0%{left:var(--x);top:var(--y)}100%{left:24%;top:52%}}
+@media(max-width:680px){.director-controls{grid-template-columns:1fr}.director-room{left:14%}}
+
+

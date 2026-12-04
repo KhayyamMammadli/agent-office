@@ -7,7 +7,7 @@ const projects=[
   {id:"youtube",name:"Bəs Niyə?",icon:"BN"}
 ];
 
-const agents=[
+let agents=[
   {name:"Baş koordinator",role:"Tapşırıqları bölür və nəticələri birləşdirir",project:"all",icon:"◈",status:"active",work:"3 iş aktiv"},
   {name:"Elan toplayıcı",role:"Yeni mülkiyyətçi elanlarını aşkarlayır",project:"acar",icon:"⌕",status:"active",work:"12 elan tapıldı"},
   {name:"Yoxlama agenti",role:"Təkrar, qiymət və məlumat uyğunluğunu yoxlayır",project:"acar",icon:"✓",status:"active",work:"5 yoxlama"},
@@ -16,6 +16,14 @@ const agents=[
   {name:"Vakansiya moderatoru",role:"Vakansiyaları və biznes profillərini yoxlayır",project:"asimos",icon:"◎",status:"waiting",work:"4 müraciət"},
   {name:"Video prodüser",role:"Ssenari, səs və video iş axınını idarə edir",project:"youtube",icon:"▶",status:"active",work:"Ssenari hazırlanır"},
   {name:"Analitik",role:"Nəticələri ölçür və gündəlik report hazırlayır",project:"all",icon:"▥",status:"off",work:"18:00-da başlayır"}
+];
+
+const storedAgents=localStorage.getItem("agent-office-agents");
+if(storedAgents){try{agents=JSON.parse(storedAgents)}catch{}}
+const saveAgents=()=>localStorage.setItem("agent-office-agents",JSON.stringify(agents));
+const errorReports=[
+  {agent:"Elan toplayıcı",title:"Eyni elan iki dəfə götürüldü",detail:"Telefon və şəkil oxşarlığı gec yoxlanıldığı üçün təkrar elan növbəyə düşüb.",time:"Bu gün 18:42",action:"Yenidən yoxlama qaydası tətbiq edildi"},
+  {agent:"Dərc agenti",title:"Telegram paylaşımı uğursuz oldu",detail:"Şəkil ölçüsü limitə uyğun olmadığı üçün paylaşım dayandırılıb.",time:"Bu gün 17:15",action:"Direktor təsdiqi gözlənilir"}
 ];
 
 const officePositions={
@@ -63,7 +71,11 @@ function renderOffice(){
   document.querySelectorAll("[data-agent-name]").forEach(el=>el.onclick=()=>showAgent(el.dataset.agentName));
 }
 
-function showAgent(name){const a=agents.find(x=>x.name===name);if(!a)return;$("#agentDetail").innerHTML=`<div><span class="detail-avatar">${a.icon}</span><div><small>${projectName(a.project).toUpperCase()}</small><b>${a.name}</b><p>${a.role} · ${a.work}</p></div></div><button class="text-button">Tapşırıq ver</button>`;}
+function showAgent(name){const a=agents.find(x=>x.name===name);if(!a)return;$("#agentDetail").innerHTML=`<div><span class="detail-avatar">${a.icon}</span><div><small>${projectName(a.project).toUpperCase()}</small><b>${a.name}</b><p>${a.role} · ${a.work}</p></div></div><div class="agent-actions"><button data-agent-action="rename" data-name="${a.name}">Adını dəyiş</button><button data-agent-action="call" data-name="${a.name}">Kabinetə çağır</button><button class="danger" data-agent-action="remove" data-name="${a.name}">İşdən çıxar</button></div>`;}
+
+function fillAgentSelects(){const options=agents.map(a=>`<option value="${a.name}">${a.name} · ${projectName(a.project)}</option>`).join("");$("#callAgent").innerHTML=options;$("#agentProject").innerHTML=projects.filter(p=>p.id!=="all").map(p=>`<option value="${p.id}">${p.name}</option>`).join("");}
+function callAgent(name){const el=[...document.querySelectorAll("[data-agent-name]")].find(x=>x.dataset.agentName===name);if(!el)return toast("Agent hazırda bu ofisdə deyil");el.classList.add("called");showAgent(name);toast(`Aylin ${name} agentini kabinetə çağırdı`);setTimeout(()=>el.classList.remove("called"),9000)}
+function renderErrors(){$("#errorCount").textContent=`${errorReports.length} açıq xəta`;$("#errorReportList").innerHTML=errorReports.map(r=>`<article class="error-report"><header><b>${r.agent} · ${r.title}</b><time>${r.time}</time></header><p>${r.detail}</p><footer>${r.action}</footer></article>`).join("");}
 
 function renderTasks(){
   const visible=tasks.filter(t=>selected==="all"||t.project===projectName(selected)||t.project==="Bütün layihələr");
@@ -73,7 +85,7 @@ function renderTasks(){
 }
 
 function render(){
-  renderNav();renderAgents();renderOffice();renderTasks();
+  renderNav();renderAgents();renderOffice();renderTasks();fillAgentSelects();renderErrors();
   const name=projectName(selected);
   $("#pageTitle").textContent=selected==="all"?"Ofis":name;
   $("#selectedProjectBadge").textContent=name;
@@ -87,6 +99,12 @@ $("#taskProject").innerHTML=projects.filter(p=>p.id!=="all").map(p=>`<option val
 
 document.querySelectorAll("[data-provider]").forEach(b=>b.onclick=()=>{provider=b.dataset.provider;document.querySelectorAll("[data-provider]").forEach(x=>x.classList.toggle("active",x===b));});
 $("#newTask").onclick=()=>$("#taskDialog").showModal();
+$("#addAgentButton").onclick=()=>$("#agentDialog").showModal();
+$("#assistantCommandButton").onclick=()=>$("#assistantDialog").showModal();
+$("#errorReportsButton").onclick=()=>$("#reportsDialog").showModal();
+$("#saveAgent").onclick=e=>{const name=$("#agentName").value.trim(),role=$("#agentRole").value.trim();if(!name||!role){e.preventDefault();return}if(agents.some(a=>a.name.toLowerCase()===name.toLowerCase())){e.preventDefault();return toast("Bu adda agent artıq var")}agents.push({name,role,project:$("#agentProject").value,icon:"◆",status:"waiting",work:"Yeni işçi",provider:$("#agentProvider").value});saveAgents();render();$("#agentName").value="";$("#agentRole").value="";toast(`${name} komandaya əlavə edildi`)};
+$("#sendAssistantCommand").onclick=()=>{const name=$("#callAgent").value,action=$("#assistantAction").value;if(action==="call")callAgent(name);else if(action==="pause"){const a=agents.find(x=>x.name===name);a.status="off";a.work="Direktor tərəfindən dayandırılıb";saveAgents();render();toast(`${name} dayandırıldı`)}else if(action==="resume"){const a=agents.find(x=>x.name===name);a.status="active";a.work="İşə qayıtdı";saveAgents();render();toast(`${name} işə qaytarıldı`)}else toast(`${name} agentindən report istəndi`)};
+$("#agentDetail").onclick=e=>{const button=e.target.closest("[data-agent-action]");if(!button)return;const name=button.dataset.name,action=button.dataset.agentAction;if(action==="call")return callAgent(name);if(action==="rename"){const next=prompt("Agentin yeni adı:",name)?.trim();if(!next||next===name)return;agents.find(a=>a.name===name).name=next;saveAgents();render();toast("Agentin adı dəyişdirildi")}if(action==="remove"){if(!confirm(`${name} agentini işdən çıxarmaq istəyirsiniz?`))return;agents=agents.filter(a=>a.name!==name);saveAgents();render();$("#agentDetail").innerHTML='<div><span class="detail-avatar">✓</span><div><small>İŞDƏN ÇIXARILDI</small><b>Agent komandadan silindi</b></div></div>';toast(`${name} işdən çıxarıldı`)}};
 $("#createTask").onclick=e=>{const text=$("#taskText").value.trim();if(!text){e.preventDefault();return}const p=$("#taskProject").value;tasks.unshift({title:text,project:projectName(p),status:"running",label:"Növbədə",progress:5,agent:"Baş koordinator"});renderTasks();$("#taskText").value="";toast("Tapşırıq növbəyə əlavə edildi")};
 $("#sendCommand").onclick=()=>{const text=$("#commandInput").value.trim();if(!text)return toast("Tapşırığı yazın");tasks.unshift({title:text,project:projectName(selected),status:"running",label:"Növbədə",progress:5,agent:`Koordinator · ${provider}`});$("#commandInput").value="";renderTasks();toast("Koordinator tapşırığı qəbul etdi")};
 $("#pauseAll").onclick=()=>toast("Agentləri dayandırmaq üçün server bağlantısı gözlənilir");

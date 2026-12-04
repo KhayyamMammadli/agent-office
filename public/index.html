@@ -7,7 +7,7 @@
   <title>Agent Office</title>
   <meta name="description" content="Layihələr və AI agentlər üçün vahid idarəetmə mərkəzi" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/office.css" />
+  <link rel="stylesheet" href="/office.css?v=2" />
 </head>
 <body>
   <div class="shell">
@@ -71,6 +71,11 @@
             </div>
           </div>
           <div class="agent-detail" id="agentDetail"><div><span class="detail-avatar">◈</span><div><small>AGENT SEÇİN</small><b>İşçinin üzərinə toxunun</b></div></div><button class="text-button">Detallar</button></div>
+          <div class="director-controls">
+            <button class="control-card" id="addAgentButton"><span>＋</span><b>Agent əlavə et</b><small>Yeni işçi yarat</small></button>
+            <button class="control-card" id="assistantCommandButton"><span>✦</span><b>Köməkçiyə komanda</b><small>Agenti kabinetə çağır</small></button>
+            <button class="control-card warning" id="errorReportsButton"><span>!</span><b>Səhv reportları</b><small id="errorCount">2 açıq xəta</small></button>
+          </div>
         </section>
 
         <aside class="panel activity-panel">
@@ -97,7 +102,29 @@
       <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="createTask">Növbəyə əlavə et</button></div>
     </form>
   </dialog>
+  <dialog id="agentDialog">
+    <form method="dialog" id="agentForm"><div class="dialog-head"><div><p class="eyebrow">İŞƏ QƏBUL</p><h2>Yeni agent əlavə et</h2></div><button value="cancel" class="icon-button">×</button></div>
+      <label>Agentin adı<input id="agentName" required placeholder="Məsələn: Nigar" /></label>
+      <label>Vəzifəsi<input id="agentRole" required placeholder="Məsələn: Elan yoxlama mütəxəssisi" /></label>
+      <label>Layihə<select id="agentProject"></select></label>
+      <label>AI provayderi<select id="agentProvider"><option value="auto">Avtomatik</option><option value="openai">OpenAI</option><option value="anthropic">Claude</option></select></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="saveAgent">Agent yarat</button></div>
+    </form>
+  </dialog>
+  <dialog id="assistantDialog">
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">AYLİN · KÖMƏKÇİ</p><h2>Agentə komanda göndər</h2></div><button value="cancel" class="icon-button">×</button></div>
+      <label>Agent<select id="callAgent"></select></label>
+      <label>Komanda<select id="assistantAction"><option value="call">Direktorun yanına çağır</option><option value="pause">İşini dayandır</option><option value="resume">İşə qaytar</option><option value="report">Report istə</option></select></label>
+      <label>Qeyd<textarea id="assistantNote" placeholder="Əlavə tapşırıq və ya səbəb..."></textarea></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
+    </form>
+  </dialog>
+  <dialog id="reportsDialog">
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">DİREKTOR REPORTU</p><h2>Agent səhvləri</h2></div><button value="cancel" class="icon-button">×</button></div>
+      <div class="error-report-list" id="errorReportList"></div><div class="dialog-actions"><button value="cancel" class="primary">Bağla</button></div>
+    </form>
+  </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js?v=2"></script>
+  <script type="module" src="/app.js?v=3"></script>
 </body>
 </html>
