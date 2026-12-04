@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#08110f" />
+  <title>Agent Office</title>
+  <meta name="description" content="Layihələr və AI agentlər üçün vahid idarəetmə mərkəzi" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">AO</span><div><b>Agent Office</b><small>Virtual iş mərkəzi</small></div></div>
+      <nav id="projectNav" aria-label="Layihələr"></nav>
+      <div class="sidebar-footer">
+        <div class="system-status"><i></i><span>Sistem işləyir</span></div>
+        <button class="ghost wide" id="settingsButton">Ayarlar</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI ƏMƏLİYYAT MƏRKƏZİ</p>
+          <h1 id="pageTitle">Ofis</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost" id="pauseAll">Hamısını dayandır</button>
+          <button class="primary" id="newTask">Yeni tapşırıq</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Ümumi göstəricilər">
+        <article><span>Aktiv agent</span><strong id="activeAgents">8</strong><small>12 agentdən</small></article>
+        <article><span>Növbədə</span><strong id="queuedTasks">6</strong><small>3 layihədə</small></article>
+        <article><span>Bu gün tamamlandı</span><strong id="doneTasks">24</strong><small class="positive">+18% dünənə görə</small></article>
+        <article><span>Aylıq AI xərci</span><strong>$18.42</strong><small>$60 limitdən</small></article>
+      </section>
+
+      <section class="command-card">
+        <div class="command-head">
+          <div><span class="pulse"></span><b>Koordinatora tapşırıq ver</b></div>
+          <span id="selectedProjectBadge">Bütün layihələr</span>
+        </div>
+        <textarea id="commandInput" placeholder="Məsələn: Açar üçün son elanları yoxla, təkrarları ayır və təsdiqə hazırla..."></textarea>
+        <div class="command-foot">
+          <div class="provider-choice">
+            <button class="chip active" data-provider="auto">Avtomatik</button>
+            <button class="chip" data-provider="openai">OpenAI</button>
+            <button class="chip" data-provider="claude">Claude</button>
+          </div>
+          <button class="send" id="sendCommand">Tapşırığı göndər</button>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel office-panel">
+          <div class="panel-head"><div><p class="eyebrow">CANLI OFİS</p><h2>Agent komandası</h2></div><span id="officeProject">Bütün layihələr</span></div>
+          <div class="office" id="agentGrid"></div>
+        </section>
+
+        <aside class="panel activity-panel">
+          <div class="panel-head"><div><p class="eyebrow">SON HƏRƏKƏTLƏR</p><h2>Canlı jurnal</h2></div><button class="text-button">Hamısı</button></div>
+          <div id="activityFeed" class="activity-feed"></div>
+        </aside>
+      </div>
+
+      <section class="panel queue-panel">
+        <div class="panel-head"><div><p class="eyebrow">İŞ AXINI</p><h2>Tapşırıq növbəsi</h2></div><button class="text-button" id="clearCompleted">Tamamlananları gizlət</button></div>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm">
+      <div class="dialog-head"><div><p class="eyebrow">YENİ TAPŞIRIQ</p><h2>Agentə iş ver</h2></div><button value="cancel" class="icon-button" aria-label="Bağla">×</button></div>
+      <label>Layihə<select id="taskProject"></select></label>
+      <label>Tapşırıq<textarea id="taskText" required placeholder="Görüləcək işi dəqiq yaz..."></textarea></label>
+      <label>İcra rejimi<select id="approvalMode"><option value="approval">Dərcdən əvvəl təsdiq</option><option value="automatic">Tam avtomatik</option><option value="draft">Yalnız qaralama</option></select></label>
+      <div class="dialog-actions"><button value="cancel" class="ghost">Ləğv et</button><button value="default" class="primary" id="createTask">Növbəyə əlavə et</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Agent Office
 
-Multi-project AI agent operations platform.
+Multi-project AI agent operations platform for Açar, Axtar.az, ASIMOS, AdYarat and media workflows.
 
 ## Planned workspaces
 
@@ -10,17 +10,26 @@ Multi-project AI agent operations platform.
 - AdYarat
 - YouTube production
 
-## Foundation
+## Current MVP
 
-- Isolated project workspaces
-- Configurable AI agents and roles
-- OpenAI and Anthropic provider routing
-- Task queue, approvals, reports, and audit logs
-- Supabase Auth, Postgres, and Storage
-- Render web service and background workers
+- Responsive operations dashboard
+- Project-filtered agent office
+- Task composer and approval modes
+- Provider selection (automatic, OpenAI, Claude)
+- Queue and live activity views
+- Secure Supabase schema with RLS and indexed queue tables
+- Render Blueprint
 
 ## Infrastructure
 
 - Supabase organization: Agent Office
 - Supabase project: agent-office
 - Deployment target: Render
+
+## Local run
+
+```bash
+npm start
+```
+
+Open http://localhost:3000. The UI currently runs with demo data; the next milestone connects authentication and live Supabase records.

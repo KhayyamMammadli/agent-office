@@ -1,0 +1,82 @@
+const projects=[
+  {id:"all",name:"Bütün layihələr",icon:"AO"},
+  {id:"acar",name:"Açar",icon:"AÇ"},
+  {id:"axtar",name:"Axtar.az",icon:"AX"},
+  {id:"asimos",name:"ASIMOS",icon:"AS"},
+  {id:"adyarat",name:"AdYarat",icon:"AD"},
+  {id:"youtube",name:"Bəs Niyə?",icon:"BN"}
+];
+
+const agents=[
+  {name:"Baş koordinator",role:"Tapşırıqları bölür və nəticələri birləşdirir",project:"all",icon:"◈",status:"active",work:"3 iş aktiv"},
+  {name:"Elan toplayıcı",role:"Yeni mülkiyyətçi elanlarını aşkarlayır",project:"acar",icon:"⌕",status:"active",work:"12 elan tapıldı"},
+  {name:"Yoxlama agenti",role:"Təkrar, qiymət və məlumat uyğunluğunu yoxlayır",project:"acar",icon:"✓",status:"active",work:"5 yoxlama"},
+  {name:"Dərc agenti",role:"Təsdiqlənmiş elanları sistemə əlavə edir",project:"acar",icon:"↗",status:"waiting",work:"Təsdiq gözləyir"},
+  {name:"Kod agenti",role:"Repository-ni analiz edir, düzəliş və test hazırlayır",project:"axtar",icon:"</>",status:"active",work:"Build işləyir"},
+  {name:"Vakansiya moderatoru",role:"Vakansiyaları və biznes profillərini yoxlayır",project:"asimos",icon:"◎",status:"waiting",work:"4 müraciət"},
+  {name:"Video prodüser",role:"Ssenari, səs və video iş axınını idarə edir",project:"youtube",icon:"▶",status:"active",work:"Ssenari hazırlanır"},
+  {name:"Analitik",role:"Nəticələri ölçür və gündəlik report hazırlayır",project:"all",icon:"▥",status:"off",work:"18:00-da başlayır"}
+];
+
+let tasks=[
+  {title:"Yeni elanları mülkiyyətçi ehtimalına görə sırala",project:"Açar",status:"running",label:"İşləyir",progress:68,agent:"Elan toplayıcı"},
+  {title:"5 elanın media və məlumat yoxlaması",project:"Açar",status:"approval",label:"Təsdiq lazımdır",progress:100,agent:"Yoxlama agenti"},
+  {title:"Mobil tətbiqin açılma problemini analiz et",project:"Axtar.az",status:"running",label:"İşləyir",progress:42,agent:"Kod agenti"},
+  {title:"Günün agent fəaliyyət reportu",project:"Bütün layihələr",status:"done",label:"Tamamlandı",progress:100,agent:"Analitik"}
+];
+
+const activities=[
+  ["Yoxlama tamamlandı","Açar · 5 elan təsdiqə hazırdır","2 dəq"],
+  ["Yeni tapşırıq başladı","Axtar.az · mobil build analizi","7 dəq"],
+  ["Agent model dəyişdi","Claude → OpenAI ehtiyat rejimi","18 dəq"],
+  ["Report yaradıldı","Gündəlik əməliyyat xülasəsi","32 dəq"],
+  ["Limit xəbərdarlığı","Aylıq AI büdcəsinin 31%-i istifadə olunub","1 saat"]
+];
+
+let selected="all";
+let provider="auto";
+const $=s=>document.querySelector(s);
+
+function projectName(id){return projects.find(p=>p.id===id)?.name||id}
+
+function renderNav(){
+  $("#projectNav").innerHTML=`<p class="nav-label">LAYİHƏLƏR</p>`+projects.map(p=>`<button class="project-button ${selected===p.id?"active":""}" data-project="${p.id}"><span class="project-icon">${p.icon}</span><span>${p.name}</span>${p.id!=="all"?`<em>${agents.filter(a=>a.project===p.id).length}</em>`:""}</button>`).join("");
+  document.querySelectorAll("[data-project]").forEach(b=>b.onclick=()=>{selected=b.dataset.project;render();});
+}
+
+function renderAgents(){
+  const visible=agents.filter(a=>selected==="all"||a.project===selected||a.project==="all");
+  $("#agentGrid").innerHTML=visible.map((a,i)=>`<article class="agent-card" style="--agent-color:${["#4ee1b2","#68a9ff","#ffbd5a"][i%3]}"><div class="agent-top"><span class="avatar">${a.icon}</span><i class="status-dot ${a.status==="waiting"?"waiting":a.status==="off"?"off":""}"></i></div><h3>${a.name}</h3><p>${a.role}</p><div class="agent-meta"><span>${projectName(a.project)}</span><span>${a.work}</span></div></article>`).join("");
+  $("#activeAgents").textContent=visible.filter(a=>a.status==="active").length;
+}
+
+function renderTasks(){
+  const visible=tasks.filter(t=>selected==="all"||t.project===projectName(selected)||t.project==="Bütün layihələr");
+  $("#taskList").innerHTML=visible.map(t=>`<article class="task"><div><b>${t.title}</b><p>${t.agent}</p></div><span class="tag">${t.project}</span><span class="task-status ${t.status}">${t.label}</span><div class="progress"><span style="width:${t.progress}%"></span></div></article>`).join("")||`<p style="color:var(--muted)">Bu layihədə tapşırıq yoxdur.</p>`;
+  $("#queuedTasks").textContent=tasks.filter(t=>t.status!=="done").length;
+  $("#doneTasks").textContent=tasks.filter(t=>t.status==="done").length+20;
+}
+
+function render(){
+  renderNav();renderAgents();renderTasks();
+  const name=projectName(selected);
+  $("#pageTitle").textContent=selected==="all"?"Ofis":name;
+  $("#selectedProjectBadge").textContent=name;
+  $("#officeProject").textContent=name;
+}
+
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+
+$("#activityFeed").innerHTML=activities.map((a,i)=>`<article class="activity"><i style="background:${i===0?"var(--green)":i===4?"var(--amber)":"var(--blue)"}"></i><div><b>${a[0]}</b><p>${a[1]}</p></div><time>${a[2]}</time></article>`).join("");
+$("#taskProject").innerHTML=projects.filter(p=>p.id!=="all").map(p=>`<option value="${p.id}">${p.name}</option>`).join("");
+
+document.querySelectorAll("[data-provider]").forEach(b=>b.onclick=()=>{provider=b.dataset.provider;document.querySelectorAll("[data-provider]").forEach(x=>x.classList.toggle("active",x===b));});
+$("#newTask").onclick=()=>$("#taskDialog").showModal();
+$("#createTask").onclick=e=>{const text=$("#taskText").value.trim();if(!text){e.preventDefault();return}const p=$("#taskProject").value;tasks.unshift({title:text,project:projectName(p),status:"running",label:"Növbədə",progress:5,agent:"Baş koordinator"});renderTasks();$("#taskText").value="";toast("Tapşırıq növbəyə əlavə edildi")};
+$("#sendCommand").onclick=()=>{const text=$("#commandInput").value.trim();if(!text)return toast("Tapşırığı yazın");tasks.unshift({title:text,project:projectName(selected),status:"running",label:"Növbədə",progress:5,agent:`Koordinator · ${provider}`});$("#commandInput").value="";renderTasks();toast("Koordinator tapşırığı qəbul etdi")};
+$("#pauseAll").onclick=()=>toast("Agentləri dayandırmaq üçün server bağlantısı gözlənilir");
+$("#settingsButton").onclick=()=>toast("Ayarlar modulu növbəti mərhələdə qoşulacaq");
+$("#clearCompleted").onclick=()=>{tasks=tasks.filter(t=>t.status!=="done");renderTasks();toast("Tamamlanan tapşırıqlar gizlədildi")};
+
+fetch("/api/health").then(r=>r.json()).then(data=>{if(!data.ok)throw new Error();}).catch(()=>toast("Server bağlantısı yoxlanılır"));
+render();
