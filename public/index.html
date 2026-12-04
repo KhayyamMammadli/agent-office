@@ -8,6 +8,7 @@
   <meta name="description" content="Layihələr və AI agentlər üçün vahid idarəetmə mərkəzi" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="/office.css?v=2" />
+  <link rel="stylesheet" href="/assistant.css?v=1" />
 </head>
 <body>
   <div class="shell">
@@ -116,7 +117,8 @@
       <label>Agent<select id="callAgent"></select></label>
       <label>Komanda<select id="assistantAction"><option value="call">Direktorun yanına çağır</option><option value="pause">İşini dayandır</option><option value="resume">İşə qaytar</option><option value="report">Report istə</option></select></label>
       <label>Qeyd<textarea id="assistantNote" placeholder="Əlavə tapşırıq və ya səbəb..."></textarea></label>
-      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
+      <div class="assistant-reply" id="assistantReply" aria-live="polite"><span>✦</span><div><b>Aylin hazırdır</b><p>Agent və komandanı seçin. Nəticəni burada görəcəksiniz.</p></div></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Bağla</button><button type="button" class="primary" id="sendAssistantCommand">Komandanı ver</button></div>
     </form>
   </dialog>
   <dialog id="reportsDialog">
@@ -125,6 +127,6 @@
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js?v=3"></script>
+  <script type="module" src="/app.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+.assistant-reply {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  margin-top: 16px;
+  padding: 13px;
+  border: 1px solid #2d5c4e;
+  border-radius: 12px;
+  background: #153329;
+  color: #dff9ef;
+}
+.assistant-reply > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--green);
+  color: #08251c;
+  font-weight: 900;
+}
+.assistant-reply b { display: block; font-size: .88rem; }
+.assistant-reply p { margin: 4px 0 0; color: #a9c8bd; font-size: .8rem; line-height: 1.45; }
