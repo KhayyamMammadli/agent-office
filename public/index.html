@@ -128,6 +128,7 @@
     <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">BİRBAŞA KOMANDA</p><h2 id="agentTaskTitle">Agentə tapşırıq ver</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <input type="hidden" id="directAgentName" />
       <label>Tapşırıq<textarea id="directAgentTask" required placeholder="Agentin görəcəyi işi yazın..."></textarea></label>
+      <label>AI provayderi<select id="directProvider"><option value="auto">Avtomatik</option><option value="openai">OpenAI</option><option value="claude">Claude</option></select></label>
       <label>Nəticə rejimi<select id="directTaskMode"><option value="approval">Bitirəndə mənə təsdiqə göndər</option><option value="automatic">Avtomatik tamamla</option><option value="report">Yalnız report hazırla</option></select></label>
       <div class="assistant-reply"><span>→</span><div><b>Hərəkət başlayacaq</b><p>Komanda veriləndə agent dəhlizdən qapıya, oradan boş masaya keçəcək.</p></div></div>
       <div class="dialog-actions"><button value="cancel" formnovalidate class="ghost">Ləğv et</button><button value="default" class="primary" id="assignDirectTask">Tapşırığı başlat</button></div>
@@ -139,12 +140,12 @@
     </form>
   </dialog>
   <dialog id="resultDialog">
-    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">REAL CLAUDE NƏTİCƏSİ</p><h2 id="resultTitle">Agent reportu</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
+    <form method="dialog"><div class="dialog-head"><div><p class="eyebrow">REAL AI NƏTİCƏSİ</p><h2 id="resultTitle">Agent reportu</h2></div><button value="cancel" formnovalidate class="icon-button">×</button></div>
       <div class="ai-result-meta" id="resultMeta"></div><pre class="ai-result" id="resultText"></pre>
       <div class="dialog-actions"><button value="cancel" class="primary">Bağla</button></div>
     </form>
   </dialog>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </body>
 </html>

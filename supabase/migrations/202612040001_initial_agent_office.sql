@@ -1,5 +1,4 @@
 create extension if not exists pgcrypto;
-
 create type public.project_status as enum ('active','paused','archived');
 create type public.agent_status as enum ('active','waiting','paused','offline','error');
 create type public.task_status as enum ('queued','running','approval','completed','failed','cancelled');
@@ -91,4 +90,3 @@ create policy "activity_own_read" on public.activity_logs for select to authenti
 revoke all on public.profiles, public.projects, public.agents, public.tasks, public.activity_logs from anon;
 grant select, insert, update, delete on public.profiles, public.projects, public.agents, public.tasks to authenticated;
 grant select on public.activity_logs to authenticated;
-
