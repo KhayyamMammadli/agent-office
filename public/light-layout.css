@@ -88,6 +88,9 @@ dialog { background: #fff; color: var(--text); }
 .control-card:hover { background: var(--surface2); }
 .agent-actions button { background: #f4f8f6; color: var(--text); }
 .agent-actions .command { background: var(--green); color: #083328; border-color: var(--green); font-weight: 800; }
+.agent-actions .result { background: #e8f1ff; color: #245b9b; border-color: #bfd7f4; font-weight: 800; }
+.ai-result-meta { margin-top: 18px; color: var(--muted); font-size: .75rem; }
+.ai-result { white-space: pre-wrap; max-height: 50vh; overflow: auto; margin: 10px 0 0; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: #f7fbf9; color: var(--text); font: .84rem/1.6 ui-sans-serif,system-ui,sans-serif; }
 dialog input,.error-report { background: #f7fbf9; color: var(--text); }
 .project-ops { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 11px; }
 .project-ops>div { display: grid; grid-template-columns: 34px 1fr; grid-template-rows: auto auto; column-gap: 9px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f7fbf9; }

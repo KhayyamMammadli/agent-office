@@ -19,6 +19,49 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+async function readJson(req, limit = 20_000) {
+  let raw = "";
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > limit) throw new Error("PAYLOAD_TOO_LARGE");
+  }
+  return JSON.parse(raw || "{}");
+}
+
+async function runClaude({ task, agentName, role, project }) {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw Object.assign(new Error("Claude API açarı serverdə yoxdur"), { status: 503, code: "NOT_CONFIGURED" });
+  const model = process.env.ANTHROPIC_MODEL || "claude-sonnet-5";
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": apiKey,
+      "anthropic-version": "2023-06-01"
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 1200,
+      temperature: 0.2,
+      system: `Sən Agent Office sistemində ${project} layihəsi üçün işləyən ${agentName} adlı ${role} agentisən. Tapşırığı Azərbaycan dilində icra et. Nəticəni qısa, praktik və direktor üçün yoxlanıla bilən formada yaz. Etmədiyin real əməliyyatı edilmiş kimi göstərmə; xarici sayta giriş tələb olunursa bunu ayrıca qeyd et.`,
+      messages: [{ role: "user", content: task }]
+    }),
+    signal: AbortSignal.timeout(60_000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const apiType = data?.error?.type || "anthropic_error";
+    const friendly = response.status === 401 ? "Claude API açarı etibarsızdır" : response.status === 429 ? "Claude limiti və ya balansı kifayət etmir" : "Claude tapşırığı icra edə bilmədi";
+    throw Object.assign(new Error(friendly), { status: response.status, code: apiType });
+  }
+  return {
+    output: (data.content || []).filter(x => x.type === "text").map(x => x.text).join("\n").trim(),
+    provider: "Claude",
+    model: data.model || model,
+    usage: data.usage || null
+  };
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
@@ -30,6 +73,25 @@ createServer(async (req, res) => {
       openaiConfigured: Boolean(process.env.OPENAI_API_KEY),
       anthropicConfigured: Boolean(process.env.ANTHROPIC_API_KEY)
     });
+  }
+
+  if (url.pathname === "/api/agent/run" && req.method === "POST") {
+    try {
+      const body = await readJson(req);
+      const task = String(body.task || "").trim().slice(0, 4000);
+      if (!task) return json(res, 400, { ok: false, error: "Tapşırıq boşdur", code: "EMPTY_TASK" });
+      const result = await runClaude({
+        task,
+        agentName: String(body.agentName || "Agent").slice(0, 80),
+        role: String(body.role || "AI köməkçisi").slice(0, 160),
+        project: String(body.project || "Agent Office").slice(0, 80)
+      });
+      return json(res, 200, { ok: true, ...result });
+    } catch (error) {
+      console.error("agent-run", error.code || error.name, error.message);
+      const status = error.message === "PAYLOAD_TOO_LARGE" ? 413 : error.name === "TimeoutError" ? 504 : error.status || 500;
+      return json(res, status, { ok: false, error: status === 504 ? "Claude cavabı gecikdi" : error.message || "Server xətası", code: error.code || "SERVER_ERROR" });
+    }
   }
 
   let pathname = decodeURIComponent(url.pathname === "/" ? "/index.html" : url.pathname);
