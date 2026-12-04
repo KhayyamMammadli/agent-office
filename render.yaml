@@ -2,7 +2,7 @@ services:
   - type: web
     name: agent-office
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm run check
     startCommand: npm start
     healthCheckPath: /api/health
